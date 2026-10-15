@@ -51,4 +51,5 @@ public partial class User
     public virtual ICollection<WeightLog> WeightLogs { get; set; } = new List<WeightLog>();
 
     public virtual ICollection<WorkoutLog> WorkoutLogs { get; set; } = new List<WorkoutLog>();
+    public virtual ICollection<UserActiveMenu> UserActiveMenus { get; set; } = new List<UserActiveMenu>();
 }

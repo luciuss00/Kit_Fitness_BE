@@ -30,4 +30,5 @@ public partial class Menu
     public virtual User? CreatedByUser { get; set; }
 
     public virtual ICollection<MenuItem> MenuItems { get; set; } = new List<MenuItem>();
+    public virtual ICollection<UserActiveMenu> UserActiveMenus { get; set; } = new List<UserActiveMenu>();
 }

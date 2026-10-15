@@ -1,6 +1,6 @@
 namespace Kit_Fitness_Api.DTOs.Res.Menu;
 
-public class MenuItemDto
+public class MenuItemResponse
 {
     public long Id { get; set; }
     public string DayOfWeek { get; set; } = null!;

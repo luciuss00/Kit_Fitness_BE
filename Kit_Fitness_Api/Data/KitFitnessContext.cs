@@ -30,6 +30,7 @@ public partial class KitFitnessContext : DbContext
     public virtual DbSet<Menu> Menus { get; set; }
 
     public virtual DbSet<MenuItem> MenuItems { get; set; }
+    public virtual DbSet<UserActiveMenu> UserActiveMenus { get; set; }
 
     public virtual DbSet<Notification> Notifications { get; set; }
 
@@ -557,9 +558,10 @@ public partial class KitFitnessContext : DbContext
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.BurnedCalories).HasColumnName("burned_calories");
+
             entity.Property(e => e.CreatedAt)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnName("created_at");
+            .HasDefaultValueSql("(getdate())")
+            .HasColumnName("created_at");
             entity.Property(e => e.DurationMinutes).HasColumnName("duration_minutes");
             entity.Property(e => e.ExerciseName)
                 .HasMaxLength(255)
@@ -575,6 +577,27 @@ public partial class KitFitnessContext : DbContext
                 .HasForeignKey(d => d.UserId)
                 .HasConstraintName("fk_workout_logs_user");
         });
+
+        modelBuilder.Entity<UserActiveMenu>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__user_act__3213E83F");
+            entity.ToTable("user_active_menus");
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.Property(e => e.MenuId).HasColumnName("menu_id");
+            entity.Property(e => e.IsActive).HasColumnName("is_active");
+            entity.Property(e => e.StartDate).HasColumnName("start_date");
+            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())").HasColumnName("created_at");
+
+            entity.HasOne(d => d.User).WithMany(p => p.UserActiveMenus)
+                        .HasForeignKey(d => d.UserId)
+                        .HasConstraintName("fk_user_active_menus_user");
+
+            entity.HasOne(d => d.Menu).WithMany(p => p.UserActiveMenus)
+                        .HasForeignKey(d => d.MenuId)
+                        .HasConstraintName("fk_user_active_menus_menu");
+        });
+
 
         OnModelCreatingPartial(modelBuilder);
     }
