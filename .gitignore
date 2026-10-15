@@ -1,0 +1,28 @@
+## Visual Studio / VS Code temp files
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+
+## User-specific appsettings / Secrets
+appsettings.Development.json
+appsettings.Local.json
+# Un-comment dòng dưới nếu appsettings.json chứa thông tin mật
+appsettings.json
+
+## Logs
+*.log
+logs/
+
+## OS generated files
+.DS_Store
+Thumbs.db0
