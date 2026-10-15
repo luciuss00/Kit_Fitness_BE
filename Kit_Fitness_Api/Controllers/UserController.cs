@@ -23,14 +23,7 @@ namespace Kit_Fitness_Api.Controllers
             return Ok(user);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] UserCreateRequest request)
-        {
-            var created = await _userService.CreateAsync(request);
-            return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
-        }
-
-        [HttpPut("{id}")]
+        [HttpPost("{id}")]
         public async Task<IActionResult> Update(long id, [FromBody] UserUpdateRequest request)
         {
             var updated = await _userService.UpdateAsync(id, request);

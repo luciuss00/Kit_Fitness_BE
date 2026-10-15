@@ -7,25 +7,24 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<KitFitnessContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Register JWT services
 builder.Services.AddSingleton<JwtTokenProvider>();
-
+// Đăng ký IHttpContextAccessor
+builder.Services.AddHttpContextAccessor();
 // Register auth service
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IAuthService, Kit_Fitness_Api.Services.Impl.AuthImpl>();
 // Register user service
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IUserService, Kit_Fitness_Api.Services.Impl.UserImpl>();
+// Register menu service
+builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IMenuService, Kit_Fitness_Api.Services.Impl.MenuImpl>();
 
-// Add controllers and register global JWT authentication filter
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<JwtAuthenticationFilter>();
 });
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

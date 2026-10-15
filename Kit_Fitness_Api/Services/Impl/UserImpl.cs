@@ -23,50 +23,11 @@ namespace Kit_Fitness_Api.Services.Impl
             return ToResponse(user);
         }
 
-        public async Task<UserSummaryResponse> CreateAsync(UserCreateRequest request)
-        {
-            // Nếu người dùng không nhập TargetCalories, hệ thống tự động tính toán
-            int calculatedCalories = request.TargetCalories ?? CalculateTargetCalories(
-                request.Weight,
-                request.Height,
-                request.Age,
-                request.Gender,
-                request.ActivityLevel,
-                request.Goal,
-                request.WeeklyRateKg
-            );
-
-            var user = new User
-            {
-                UserName = request.UserName,
-                TargetCalories = calculatedCalories,
-                Height = request.Height,
-                Weight = request.Weight,
-                UserType = request.UserType ?? "USER",
-                MealPerDay = request.MealPerDay,
-                Age = request.Age,
-                Gender = request.Gender,
-                ActivityLevel = request.ActivityLevel,
-                Goal = request.Goal,
-                WeeklyRateKg = request.WeeklyRateKg,
-                TargetWeightKg = request.TargetWeightKg,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
-                IsDeleted = false
-            };
-
-            _context.Users.Add(user);
-            await _context.SaveChangesAsync();
-
-            return ToResponse(user);
-        }
-
         public async Task<UserSummaryResponse?> UpdateAsync(long id, UserUpdateRequest request)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == id && !u.IsDeleted);
             if (user == null) return null;
 
-            // Cập nhật các trường cơ bản trước để có dữ liệu mới nhất tính toán
             user.UserName = request.UserName ?? user.UserName;
             user.Height = request.Height ?? user.Height;
             user.Weight = request.Weight ?? user.Weight;
@@ -107,9 +68,6 @@ namespace Kit_Fitness_Api.Services.Impl
             return ToResponse(user);
         }
 
-        /// <summary>
-        /// Hàm helper tính toán Target Calories dựa trên công thức Mifflin-St Jeor và TDEE
-        /// </summary>
         private static int CalculateTargetCalories(decimal? weight, decimal? height, int? age, string? gender, string? activityLevel, string? goal, double? weeklyRateKg)
         {
             decimal w = weight ?? 60.0m;

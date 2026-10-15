@@ -94,5 +94,40 @@ namespace Kit_Fitness_Api.Security
                 return null;
             }
         }
+
+        public long? GetUserId(ClaimsPrincipal principal)
+        {
+            var claim = principal.FindFirst(ClaimTypes.NameIdentifier)
+                        ?? principal.FindFirst(JwtRegisteredClaimNames.Sub)
+                        ?? principal.FindFirst("accountId");
+
+            if (claim != null && long.TryParse(claim.Value, out long userId))
+            {
+                return userId;
+            }
+            return null;
+        }
+
+        public long? GetUserId(string token)
+        {
+            var principal = ValidateToken(token);
+            if (principal == null) return null;
+            return GetUserId(principal);
+        }
+
+        public string? GetUserName(ClaimsPrincipal principal)
+        {
+            return principal.FindFirst(ClaimTypes.Name)?.Value
+                   ?? principal.FindFirst(JwtRegisteredClaimNames.Name)?.Value
+                   ?? principal.FindFirst("name")?.Value
+                   ?? principal.FindFirst(ClaimTypes.Email)?.Value;
+        }
+
+        public string? GetUserName(string token)
+        {
+            var principal = ValidateToken(token);
+            if (principal == null) return null;
+            return GetUserName(principal);
+        }
     }
 }

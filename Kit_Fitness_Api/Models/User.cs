@@ -1,6 +1,4 @@
 ﻿using Kit_Fitness_Api.Models.Auth;
-using System;
-using System.Collections.Generic;
 
 namespace Kit_Fitness_Api.Models;
 
