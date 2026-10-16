@@ -16,14 +16,14 @@ namespace Kit_Fitness_Api.Services.Impl
             _context = context;
         }
 
-        public async Task<UserSummaryResponse?> GetByIdAsync(long id)
+        public async Task<UserSummaryResponse?> GetProfileAsync(long id)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == id && !u.IsDeleted);
             if (user == null) return null;
             return ToResponse(user);
         }
 
-        public async Task<UserSummaryResponse?> UpdateAsync(long id, UserUpdateRequest request)
+        public async Task<UserSummaryResponse?> UpdateProfileAsync(long id, UserUpdateRequest request)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == id && !u.IsDeleted);
             if (user == null) return null;

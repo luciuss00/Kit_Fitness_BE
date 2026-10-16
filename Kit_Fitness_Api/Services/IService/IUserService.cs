@@ -5,7 +5,7 @@ namespace Kit_Fitness_Api.Services.IService
 {
     public interface IUserService
     {
-        Task<UserSummaryResponse?> GetByIdAsync(long id);
-        Task<UserSummaryResponse?> UpdateAsync(long id, UserUpdateRequest req);
+        Task<UserSummaryResponse?> GetProfileAsync(long id);
+        Task<UserSummaryResponse?> UpdateProfileAsync(long id, UserUpdateRequest req);
     }
 }
