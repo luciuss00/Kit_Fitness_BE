@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace Kit_Fitness_Api.Models;
+﻿namespace Kit_Fitness_Api.Models;
 
 public partial class MenuItem
 {
@@ -16,6 +13,8 @@ public partial class MenuItem
     public long FoodId { get; set; }
 
     public decimal Quantity { get; set; }
+
+    public string? TrafficLight { get; set; }
 
     public virtual Food Food { get; set; } = null!;
 

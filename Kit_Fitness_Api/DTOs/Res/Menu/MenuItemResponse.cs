@@ -8,4 +8,6 @@ public class MenuItemResponse
     public long FoodId { get; set; }
     public string FoodName { get; set; } = null!;
     public decimal Quantity { get; set; }
+
+    public string TrafficLight { get; set; } = null!;
 }

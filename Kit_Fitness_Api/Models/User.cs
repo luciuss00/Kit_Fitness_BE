@@ -38,6 +38,8 @@ public partial class User
 
     public virtual ICollection<Account> Accounts { get; set; } = new List<Account>();
 
+    public virtual ICollection<Food> Foods { get; set; } = new List<Food>();
+
     public virtual ICollection<DailyLog> DailyLogs { get; set; } = new List<DailyLog>();
 
     public virtual ICollection<FridgeItem> FridgeItems { get; set; } = new List<FridgeItem>();

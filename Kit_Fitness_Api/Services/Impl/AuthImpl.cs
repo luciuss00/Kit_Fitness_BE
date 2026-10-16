@@ -7,7 +7,6 @@ using Kit_Fitness_Api.Models.Auth;
 using Kit_Fitness_Api.Security;
 using Kit_Fitness_Api.Services.IService;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Cryptography;
 
 namespace Kit_Fitness_Api.Services.Impl
 {
@@ -105,9 +104,9 @@ namespace Kit_Fitness_Api.Services.Impl
             if (account == null) return; // do not reveal
 
             // Generate a simple token and store in ProviderId for demo purposes
-            var token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
-            account.ProviderId = token;
-            await _context.SaveChangesAsync();
+            //var token = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
+            //account.ProviderId = token;
+            //await _context.SaveChangesAsync();
 
             // In production: send email with reset link containing token
         }

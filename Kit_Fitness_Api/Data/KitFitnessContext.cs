@@ -74,10 +74,6 @@ public partial class KitFitnessContext : DbContext
                 .HasMaxLength(255)
                 .IsUnicode(false)
                 .HasColumnName("password_hash");
-            entity.Property(e => e.ProviderId)
-                .HasMaxLength(255)
-                .IsUnicode(false)
-                .HasColumnName("provider_id");
             entity.Property(e => e.Status)
                 .HasMaxLength(20)
                 .IsUnicode(false)
@@ -182,6 +178,7 @@ public partial class KitFitnessContext : DbContext
             entity.Property(e => e.Carbs)
                 .HasColumnType("decimal(8, 2)")
                 .HasColumnName("carbs");
+            entity.Property(e => e.CreateByUserId).HasColumnName("create_by_user_id");
             entity.Property(e => e.CreateByAdminId).HasColumnName("create_by_admin_id");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("(getdate())")
@@ -197,10 +194,7 @@ public partial class KitFitnessContext : DbContext
             entity.Property(e => e.Protein)
                 .HasColumnType("decimal(8, 2)")
                 .HasColumnName("protein");
-            entity.Property(e => e.TrafficLight)
-                .HasMaxLength(10)
-                .IsUnicode(false)
-                .HasColumnName("traffic_light");
+
             entity.Property(e => e.Type)
                 .HasMaxLength(50)
                 .IsUnicode(false)
@@ -213,6 +207,11 @@ public partial class KitFitnessContext : DbContext
             entity.Property(e => e.UpdatedAt)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnName("updated_at");
+
+            entity.HasOne(d => d.CreateByUser).WithMany(p => p.Foods)
+                .HasForeignKey(d => d.CreateByUserId)
+                .OnDelete(DeleteBehavior.SetNull)
+                .HasConstraintName("fk_foods_user");
 
             entity.HasOne(d => d.CreateByAdmin).WithMany(p => p.Foods)
                 .HasForeignKey(d => d.CreateByAdminId)
@@ -365,6 +364,10 @@ public partial class KitFitnessContext : DbContext
                 .HasDefaultValue(1.00m)
                 .HasColumnType("decimal(8, 2)")
                 .HasColumnName("quantity");
+            entity.Property(e => e.TrafficLight)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("traffic_light");
 
             entity.HasOne(d => d.Food).WithMany(p => p.MenuItems)
                 .HasForeignKey(d => d.FoodId)

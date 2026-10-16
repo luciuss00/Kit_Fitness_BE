@@ -51,7 +51,6 @@ public class FoodImpl : IFoodService
             Carbs = f.Carbs,
             Protein = f.Protein,
             Calories = f.Calories,
-            TrafficLight = f.TrafficLight,
             IsCustom = f.IsCustom,
             Type = f.Type,
             CreatedAt = f.CreatedAt,
@@ -85,7 +84,6 @@ public class FoodImpl : IFoodService
             Carbs = f.Carbs,
             Protein = f.Protein,
             Calories = f.Calories,
-            TrafficLight = f.TrafficLight,
             IsCustom = f.IsCustom,
             Type = f.Type,
             CreatedAt = f.CreatedAt,
@@ -95,14 +93,6 @@ public class FoodImpl : IFoodService
 
     public async Task<FoodResponse> CreateAsync(CreateFoodRequest req, long? userId, bool isAdmin)
     {
-        var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId && !u.IsDeleted);
-        int dailyTargetCalories = 2000;
-        if (user != null && user.TargetCalories > 0)
-        {
-            dailyTargetCalories = user.TargetCalories.Value;
-        }
-        string calculatedTrafficLight = CalculateTrafficLight(req.Calories, dailyTargetCalories);
-
         var food = new Food
         {
             Name = req.Name,
@@ -110,11 +100,10 @@ public class FoodImpl : IFoodService
             Fat = req.Fat,
             Carbs = req.Carbs,
             Protein = req.Protein,
+            CreateByUserId = userId,
             Calories = req.Calories,
-            TrafficLight = calculatedTrafficLight,
             IsCustom = req.IsCustom,
             Type = req.Type,
-            CreateByAdminId = isAdmin ? userId : null
         };
 
         _context.Foods.Add(food);
@@ -140,14 +129,6 @@ public class FoodImpl : IFoodService
         if (req.Calories.HasValue)
         {
             food.Calories = req.Calories.Value;
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId && !u.IsDeleted);
-            int dailyTargetCalories = 2000;
-            if (user != null && user.TargetCalories > 0)
-            {
-                dailyTargetCalories = user.TargetCalories.Value;
-            }
-
-            food.TrafficLight = CalculateTrafficLight(food.Calories, dailyTargetCalories);
         }
 
         if (req.Type != null) food.Type = req.Type;
@@ -195,7 +176,6 @@ public class FoodImpl : IFoodService
         Carbs = f.Carbs,
         Protein = f.Protein,
         Calories = f.Calories,
-        TrafficLight = f.TrafficLight,
         IsCustom = f.IsCustom,
         Type = f.Type,
         CreatedAt = f.CreatedAt,

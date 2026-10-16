@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace Kit_Fitness_Api.Models.Auth;
+﻿namespace Kit_Fitness_Api.Models.Auth;
 
 public partial class Account
 {
@@ -16,8 +13,6 @@ public partial class Account
     public decimal Balance { get; set; }
 
     public string Status { get; set; } = null!;
-
-    public string? ProviderId { get; set; }
 
     public DateTime CreatedAt { get; set; }
 

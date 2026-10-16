@@ -1,5 +1,3 @@
-using System;
-
 namespace Kit_Fitness_Api.DTOs.Req.Food;
 
 public class UpdateFoodRequest
@@ -10,6 +8,5 @@ public class UpdateFoodRequest
     public decimal? Carbs { get; set; }
     public decimal? Protein { get; set; }
     public int? Calories { get; set; }
-    public string? TrafficLight { get; set; }
     public string? Type { get; set; }
 }

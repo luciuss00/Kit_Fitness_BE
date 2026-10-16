@@ -47,6 +47,10 @@ public class FoodController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(long id, [FromBody] UpdateFoodRequest request)
     {
+        var existingFood = await _foodService.GetByIdAsync(id);
+        if (existingFood == null)
+            return NotFound(new { message = "Không tìm thấy món ăn với ID này" });
+
         long? userId = null;
         if (HttpContext.User != null)
             userId = _jwtProvider.GetUserId(HttpContext.User);
@@ -59,6 +63,10 @@ public class FoodController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(long id)
     {
+        var existingFood = await _foodService.GetByIdAsync(id);
+        if (existingFood == null)
+            return NotFound(new { message = "Không tìm thấy món ăn với ID này" });
+
         long? userId = null;
         if (HttpContext.User != null)
             userId = _jwtProvider.GetUserId(HttpContext.User);
