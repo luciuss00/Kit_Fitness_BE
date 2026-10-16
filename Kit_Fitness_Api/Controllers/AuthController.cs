@@ -1,4 +1,5 @@
 using Kit_Fitness_Api.DTOs.Req.Auth;
+using Kit_Fitness_Api.Security;
 using Kit_Fitness_Api.Services.IService;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,9 +11,12 @@ namespace Kit_Fitness_Api.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;
-        public AuthController(IAuthService authService)
+        private readonly JwtTokenProvider _jwtProvider;
+
+        public AuthController(IAuthService authService, JwtTokenProvider jwtProvider)
         {
             _authService = authService;
+            _jwtProvider = jwtProvider;
         }
 
         [HttpPost("register")]
@@ -64,7 +68,10 @@ namespace Kit_Fitness_Api.Controllers
         {
             try
             {
-                await _authService.ResetPasswordAsync(dto);
+                var accountId = _jwtProvider.GetUserId(User);
+                if (accountId == null) return Unauthorized(new { message = "Unauthorized" });
+
+                await _authService.ResetPasswordAsync(dto, accountId.Value);
                 return Ok(new { message = "Đổi mật khẩu thành công." });
             }
             catch (Exception ex)

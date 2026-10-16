@@ -8,7 +8,7 @@ namespace Kit_Fitness_Api.Services.IService
         Task RegisterAsync(RegisterRequest req);
         Task<AuthResponse> LoginAsync(LoginRequest req);
         Task ForgotPasswordAsync(ForgotPasswordRequest req);
-        Task ResetPasswordAsync(ResetPasswordRequest req);
+        Task ResetPasswordAsync(ResetPasswordRequest req, long accountId);
         Task<AuthResponse> RefreshTokenAsync(string refreshToken);
     }
 }
