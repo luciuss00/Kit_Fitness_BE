@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <Folder Include="Repositories\" />
+    <Folder Include="Resources\" />
+    <Folder Include="Services\Helpers\" />
   </ItemGroup>
 
 </Project>

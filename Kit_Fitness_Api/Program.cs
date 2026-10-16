@@ -16,6 +16,8 @@ builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IAuthService, Kit_F
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IUserService, Kit_Fitness_Api.Services.Impl.UserImpl>();
 // Register menu service
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IMenuService, Kit_Fitness_Api.Services.Impl.MenuImpl>();
+// Register food service
+builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IFoodService, Kit_Fitness_Api.Services.Impl.FoodImpl>();
 // Register user active menu service
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IUserActiveMenuService, Kit_Fitness_Api.Services.Impl.UserActiveMenuImpl>();
 

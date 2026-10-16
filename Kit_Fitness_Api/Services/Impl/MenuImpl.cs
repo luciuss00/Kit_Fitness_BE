@@ -146,6 +146,7 @@ public class MenuImpl : IMenuService
     {
         var menu = await _context.Menus.FirstOrDefaultAsync(m => m.Id == id && !m.IsDeleted);
         if (menu == null) return false;
+
         menu.IsDeleted = true;
         menu.UpdatedAt = DateTime.UtcNow;
         _context.Menus.Update(menu);

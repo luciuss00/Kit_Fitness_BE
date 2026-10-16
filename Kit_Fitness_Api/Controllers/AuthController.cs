@@ -22,7 +22,7 @@ namespace Kit_Fitness_Api.Controllers
             try
             {
                 await _authService.RegisterAsync(dto);
-                return Ok(new { message = "Registered" });
+                return Ok(new { message = "Đăng ký thành công." });
             }
             catch (Exception ex)
             {
