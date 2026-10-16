@@ -36,11 +36,11 @@ public class FoodController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateFoodRequest request)
     {
-        long? userId = null;
-        if (HttpContext.User != null)
-            userId = _jwtProvider.GetUserId(HttpContext.User);
+        var userId = _jwtProvider.GetUserId(User);
+        if (userId == null) return Unauthorized(new { message = "Unauthorized" });
+
         var isAdmin = IsCallerAdmin();
-        var created = await _foodService.CreateAsync(request, userId, isAdmin);
+        var created = await _foodService.CreateAsync(request, userId.Value, isAdmin);
         return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
     }
 
@@ -51,11 +51,11 @@ public class FoodController : ControllerBase
         if (existingFood == null)
             return NotFound(new { message = "Không tìm thấy món ăn với ID này" });
 
-        long? userId = null;
-        if (HttpContext.User != null)
-            userId = _jwtProvider.GetUserId(HttpContext.User);
+        var userId = _jwtProvider.GetUserId(User);
+        if (userId == null) return Unauthorized(new { message = "Unauthorized" });
+
         var isAdmin = IsCallerAdmin();
-        var updated = await _foodService.UpdateAsync(id, request, userId, isAdmin);
+        var updated = await _foodService.UpdateAsync(id, request, userId.Value, isAdmin);
         if (updated == null) return Forbid();
         return Ok(updated);
     }
@@ -65,13 +65,13 @@ public class FoodController : ControllerBase
     {
         var existingFood = await _foodService.GetByIdAsync(id);
         if (existingFood == null)
-            return NotFound(new { message = "Không tìm thấy món ăn với ID này" });
+            return NotFound(new { message = "Không tìm thấy món ăn" });
 
-        long? userId = null;
-        if (HttpContext.User != null)
-            userId = _jwtProvider.GetUserId(HttpContext.User);
+        var userId = _jwtProvider.GetUserId(User);
+        if (userId == null) return Unauthorized(new { message = "Unauthorized" });
+
         var isAdmin = IsCallerAdmin();
-        var ok = await _foodService.DeleteAsync(id, userId, isAdmin);
+        var ok = await _foodService.DeleteAsync(id, userId.Value, isAdmin);
         if (!ok) return Forbid();
         return Ok("Xóa thành công");
     }

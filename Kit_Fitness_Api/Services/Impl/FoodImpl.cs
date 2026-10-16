@@ -3,7 +3,6 @@ using Kit_Fitness_Api.DTOs.Req.Food;
 using Kit_Fitness_Api.DTOs.Res;
 using Kit_Fitness_Api.DTOs.Res.Food;
 using Kit_Fitness_Api.Models;
-using Kit_Fitness_Api.Security;
 using Kit_Fitness_Api.Services.IService;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,12 +11,10 @@ namespace Kit_Fitness_Api.Services.Impl;
 public class FoodImpl : IFoodService
 {
     private readonly KitFitnessContext _context;
-    private readonly JwtTokenProvider _jwtProvider;
 
-    public FoodImpl(KitFitnessContext context, JwtTokenProvider jwtProvider)
+    public FoodImpl(KitFitnessContext context)
     {
         _context = context;
-        _jwtProvider = jwtProvider;
     }
 
     public async Task<PagedResult<FoodResponse>> GetFoodsAsync(long? afterId, int limit, string? q, string? type)

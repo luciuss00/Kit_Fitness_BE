@@ -21,6 +21,9 @@ builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IFoodService, Kit_F
 // Register user active menu service
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IUserActiveMenuService, Kit_Fitness_Api.Services.Impl.UserActiveMenuImpl>();
 
+// Register fridge item service
+builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IFridgeItemService, Kit_Fitness_Api.Services.Impl.FridgeItemImpl>();
+
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<JwtAuthenticationFilter>();
