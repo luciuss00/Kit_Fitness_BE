@@ -1,0 +1,7 @@
+namespace Kit_Fitness_Api.DTOs.Req.WaterLog;
+
+public class UpdateWaterGoalRequest
+{
+    public DateTime? LogDate { get; set; }
+    public int GoalMl { get; set; }
+}

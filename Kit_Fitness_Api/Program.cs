@@ -27,6 +27,9 @@ builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IFridgeItemService,
 // Register daily log service
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IDailyLogService, Kit_Fitness_Api.Services.Impl.DailyLogImpl>();
 
+// Register water log service
+builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IWaterLogService, Kit_Fitness_Api.Services.Impl.WaterLogImpl>();
+
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<JwtAuthenticationFilter>();
