@@ -26,6 +26,8 @@ namespace Kit_Fitness_Api.Services.Impl
             var exists = await _context.Accounts.AnyAsync(a => a.Email == req.Email);
             if (exists) throw new Exception("Email đã tồn tại");
 
+            if (req.Password != req.ConfirmPassword) throw new Exception("Mật khẩu không khớp");
+
             var user = new User
             {
                 CreatedAt = DateTime.UtcNow,
