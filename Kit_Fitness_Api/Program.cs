@@ -29,6 +29,8 @@ builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IDailyLogService, K
 
 // Register water log service
 builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IWaterLogService, Kit_Fitness_Api.Services.Impl.WaterLogImpl>();
+// Register weight log service
+builder.Services.AddScoped<Kit_Fitness_Api.Services.IService.IWeightLogService, Kit_Fitness_Api.Services.Impl.WeightLogImpl>();
 
 builder.Services.AddControllers(options =>
 {
