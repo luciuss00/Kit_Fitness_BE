@@ -16,10 +16,11 @@ public class MenuImpl : IMenuService
         _context = context;
     }
 
-    public async Task<IEnumerable<MenuSummaryResponse>> GetMenusAsync(string? category, string? search, string? source, long? userId)
+    public async Task<Kit_Fitness_Api.DTOs.Res.PagedResult<MenuSummaryResponse>> GetMenusAsync(long? afterId, int limit, string? category, string? search, string? source, long? userId)
     {
-        var q = _context.Menus
-            .Where(m => !m.IsDeleted);
+        if (limit < 1) limit = 20;
+
+        var q = _context.Menus.AsNoTracking().Where(m => !m.IsDeleted);
 
         if (!string.IsNullOrWhiteSpace(category))
             q = q.Where(m => m.Category == category);
@@ -35,9 +36,19 @@ public class MenuImpl : IMenuService
             else if (s == "mine" && userId.HasValue) q = q.Where(m => m.CreatedByUserId == userId.Value);
         }
 
-        var list = await q.OrderByDescending(m => m.CreatedAt).ToListAsync();
+        if (afterId.HasValue)
+        {
+            q = q.Where(m => m.Id > afterId.Value);
+        }
 
-        return list.Select(m => new MenuSummaryResponse
+        var fetched = await q.OrderBy(m => m.Id)
+            .Take(limit + 1)
+            .ToListAsync();
+
+        var hasMore = fetched.Count > limit;
+        var pageItems = hasMore ? fetched.Take(limit).ToList() : fetched;
+
+        var items = pageItems.Select(m => new MenuSummaryResponse
         {
             Id = m.Id,
             Title = m.Title,
@@ -49,7 +60,19 @@ public class MenuImpl : IMenuService
             CreatedByUserId = m.CreatedByUserId,
             CreatedAt = m.CreatedAt,
             UpdatedAt = m.UpdatedAt
-        });
+        }).ToList();
+
+        long? nextId = null;
+        if (hasMore && items.Any())
+            nextId = items.Last().Id;
+
+        return new Kit_Fitness_Api.DTOs.Res.PagedResult<MenuSummaryResponse>
+        {
+            Limit = limit,
+            HasMore = hasMore,
+            NextId = nextId,
+            Items = items
+        };
     }
 
     public async Task<MenuDetailResponse?> GetByIdAsync(long id)
@@ -72,26 +95,13 @@ public class MenuImpl : IMenuService
             Category = req.Category,
             TargetCalories = req.TargetCalories,
             ImageUrl = req.ImageUrl,
-            IsSystem = req.IsSystem,
             CreatedByUserId = userId,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow,
             IsDeleted = false
         };
 
-        if (req.Items != null)
-        {
-            foreach (var it in req.Items)
-            {
-                menu.MenuItems.Add(new MenuItem
-                {
-                    DayOfWeek = it.DayOfWeek,
-                    MealType = it.MealType,
-                    FoodId = it.FoodId,
-                    Quantity = it.Quantity
-                });
-            }
-        }
+
 
         _context.Menus.Add(menu);
         await _context.SaveChangesAsync();
@@ -152,6 +162,18 @@ public class MenuImpl : IMenuService
         _context.Menus.Update(menu);
         await _context.SaveChangesAsync();
         return true;
+    }
+
+    public async Task<IEnumerable<string>> GetCategoriesAsync()
+    {
+        var cats = await _context.Menus
+            .Where(m => !m.IsDeleted && !string.IsNullOrWhiteSpace(m.Category))
+            .Select(m => m.Category!.Trim())
+            .Distinct()
+            .OrderBy(c => c)
+            .ToListAsync();
+
+        return cats;
     }
 
     private static MenuDetailResponse ToDetail(Menu m)

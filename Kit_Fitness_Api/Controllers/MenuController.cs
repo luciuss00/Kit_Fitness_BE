@@ -18,13 +18,20 @@ public class MenuController : ControllerBase
         _jwtProvider = jwtProvider;
     }
 
+    [HttpGet("categories")]
+    public async Task<IActionResult> GetCategories()
+    {
+        var list = await _menuService.GetCategoriesAsync();
+        return Ok(list);
+    }
+
     [HttpGet]
-    public async Task<IActionResult> GetAll([FromQuery] string? category, [FromQuery] string? q, [FromQuery] string? source)
+    public async Task<IActionResult> GetAll([FromQuery] long? afterId = null, [FromQuery] int limit = 20, [FromQuery] string? category = null, [FromQuery] string? q = null, [FromQuery] string? source = null)
     {
         var userId = _jwtProvider.GetUserId(User);
         if (userId == null) return Unauthorized(new { message = "Unauthorized" });
 
-        var list = await _menuService.GetMenusAsync(category, q, source, userId.Value);
+        var list = await _menuService.GetMenusAsync(afterId, limit, category, q, source, userId.Value);
         return Ok(list);
     }
 
